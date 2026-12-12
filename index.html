@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>人生阶段的恐惧 · Life Stage Fears</title>
+<style>
+  :root {
+    --bg: #f5f5f7;
+    --card: #ffffff;
+    --ink: #1d1d1f;
+    --muted: #86868b;
+    --blue: #0071e3;
+    --blue-hover: #0077ed;
+    --radius: 20px;
+    --shadow: 0 4px 24px rgba(0,0,0,0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(245,245,247,0.8);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    padding: 12px 0;
+  }
+  .nav-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .logo {
+    font-weight: 600;
+    font-size: 17px;
+    letter-spacing: -0.02em;
+  }
+  .nav-links a {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 14px;
+    margin-left: 28px;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; }
+  header.hero {
+    text-align: center;
+    padding: 100px 22px 80px;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  header.hero h1 {
+    font-size: clamp(40px, 6vw, 64px);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin-bottom: 16px;
+  }
+  header.hero p.lead {
+    font-size: 21px;
+    font-weight: 400;
+    color: var(--muted);
+    max-width: 620px;
+    margin: 0 auto 32px;
+  }
+  .stages {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 22px 100px;
+  }
+  .stage {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 24px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .stage:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+  }
+  .stage-header {
+    padding: 40px 40px 20px;
+  }
+  .stage-header h2 {
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+  }
+  .stage-header .age {
+    color: var(--muted);
+    font-size: 17px;
+  }
+  .stage-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border-top: 1px solid #f0f0f0;
+  }
+  .fear-block {
+    padding: 32px 40px 40px;
+  }
+  .fear-block:first-child {
+    border-right: 1px solid #f0f0f0;
+  }
+  .fear-block h3 {
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .fear-block h3::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--blue);
+  }
+  .fear-block p, .fear-block ul {
+    color: #424245;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  .fear-block ul {
+    list-style: none;
+    padding-left: 0;
+  }
+  .fear-block li {
+    margin-bottom: 8px;
+    padding-left: 16px;
+    position: relative;
+  }
+  .fear-block li::before {
+    content: "·";
+    position: absolute;
+    left: 0;
+    color: var(--blue);
+    font-weight: bold;
+  }
+  .common {
+    max-width: 980px;
+    margin: 0 auto 80px;
+    padding: 60px 40px;
+    background: #000;
+    color: #fff;
+    border-radius: var(--radius);
+    text-align: center;
+  }
+  .common h2 {
+    font-size: 36px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+  }
+  .common p {
+    font-size: 19px;
+    color: #a1a1a6;
+    max-width: 700px;
+    margin: 0 auto 16px;
+  }
+  footer {
+    text-align: center;
+    padding: 40px 22px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid rgba(0,0,0,0.05);
+  }
+  @media (max-width: 734px) {
+    .stage-body { grid-template-columns: 1fr; }
+    .fear-block:first-child { border-right: none; border-bottom: 1px solid #f0f0f0; }
+    .stage-header, .fear-block { padding: 28px 24px; }
+    header.hero { padding: 60px 22px 40px; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <div class="logo">Life Stage Fears</div>
+    <div class="nav-links">
+      <a href="#stages">阶段</a>
+      <a href="#common">共性</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <h1>每个年龄阶段<br>我们害怕什么</h1>
+  <p class="lead">对自己的恐惧，与对身边人的恐惧。这些害怕并非全然负面，它们常常推动我们建立关系、承担责任、寻找意义。</p>
+</header>
+
+<section class="stages" id="stages">
+  <article class="stage">
+    <div class="stage-header">
+      <h2>婴儿与幼儿期</h2>
+      <div class="age">0–3 岁</div>
+    </div>
+    <div class="stage-body">
+      <div class="fear-block">
+        <h3>自己害怕什么</h3>
+        <p>分离、陌生环境、突然的响声或动作。核心是「我是不是还安全」。</p>
+      </div>
+      <div class="fear-block">
+        <h3>害怕身边的人什么</h3>
+        <p>主要害怕照顾者的突然离开或不回应。对陌生人天然警惕，但更怕熟悉的人突然冷淡或失控。</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="stage">
+    <div class="stage-header">
+      <h2>儿童期</h2>
+      <div class="age">4–12 岁</div>
+    </div>
+    <div class="stage-body">
+      <div class="fear-block">
+        <h3>自己害怕什么</h3>
+        <p>失败、被嘲笑、落后于同龄人、黑暗或怪物等具体恐惧。开始害怕「我是不是不够好」。</p>
+      </div>
+      <div class="fear-block">
+        <h3>害怕身边的人什么</h3>
+        <p>怕父母失望或责骂，怕老师批评，怕被同学排斥或霸凌。也怕父母吵架、家庭不稳定。</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="stage">
+    <div class="stage-header">
+      <h2>青少年期</h2>
+      <div class="age">13–18 岁</div>
+    </div>
+    <div class="stage-body">
+      <div class="fear-block">
+        <h3>自己害怕什么</h3>
+        <p>不被接纳、身份混乱、外貌或表现不够突出。核心是「我是谁、我能不能被看见」。</p>
+      </div>
+      <div class="fear-block">
+        <h3>害怕身边的人什么</h3>
+        <p>极度在意同伴评价，怕被孤立或边缘化。对父母既依赖又反抗，怕被控制，也怕被真正放任不管。</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="stage">
+    <div class="stage-header">
+      <h2>青年期</h2>
+      <div class="age">19–30 岁</div>
+    </div>
+    <div class="stage-body">
+      <div class="fear-block">
+        <h3>自己害怕什么</h3>
+        <p>选错方向、一事无成、落后于同龄人、无法独立。很多人害怕「我是不是已经晚了」或「我是不是没有潜力」。</p>
+      </div>
+      <div class="fear-block">
+        <h3>害怕身边的人什么</h3>
+        <p>怕父母失望或催婚催育，怕同龄人比较带来的压力，怕亲密关系中被束缚或被抛弃。对职场评价也很敏感。</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="stage">
+    <div class="stage-header">
+      <h2>中年期</h2>
+      <div class="age">30–50 岁</div>
+    </div>
+    <div class="stage-body">
+      <div class="fear-block">
+        <h3>自己害怕什么</h3>
+        <p>能力下降、机会窗口关闭、身体开始出问题、生活失去弹性。害怕「我还能不能翻盘」，也害怕自己变成曾经讨厌的人。</p>
+      </div>
+      <div class="fear-block">
+        <h3>害怕身边的人什么</h3>
+        <p>怕父母突然老去或生病，怕孩子不成器或关系疏远，怕伴侣渐行渐远，也怕在职场上被年轻人替代。对「拖累家人」与「被家人拖累」同时存在隐忧。</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="stage">
+    <div class="stage-header">
+      <h2>中老年过渡期</h2>
+      <div class="age">50–65 岁</div>
+    </div>
+    <div class="stage-body">
+      <div class="fear-block">
+        <h3>自己害怕什么</h3>
+        <p>身体机能明显下滑、社会角色弱化、退休后的意义感缺失。核心是「我还有价值吗」。</p>
+      </div>
+      <div class="fear-block">
+        <h3>害怕身边的人什么</h3>
+        <p>怕子女不关心或经济上需要持续支援，怕老伴先走一步，也开始害怕自己成为子女的负担。</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="stage">
+    <div class="stage-header">
+      <h2>老年期</h2>
+      <div class="age">65 岁以上</div>
+    </div>
+    <div class="stage-body">
+      <div class="fear-block">
+        <h3>自己害怕什么</h3>
+        <p>失能、失智、疼痛、孤独、死亡。很多老人最怕的不是死亡本身，而是「失去尊严地活着」或「被遗忘」。</p>
+      </div>
+      <div class="fear-block">
+        <h3>害怕身边的人什么</h3>
+        <p>怕子女忙于自己的生活而疏远，怕被送进养老机构，怕身边人（尤其是配偶和老友）一个个离开。也怕年轻人嫌弃自己「跟不上时代」。</p>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section class="common" id="common">
+  <h2>跨年龄的共性</h2>
+  <p>几乎每个阶段都有「被抛弃」的底层恐惧，只是对象从父母变成同伴、伴侣、子女、社会。</p>
+  <p>对自己的恐惧，越往后越从「我能不能做到」转向「我还能不能保持自主和尊严」。</p>
+  <p>对身边人的恐惧，早期是「他们会不会伤害/离开我」，中后期逐渐变成「我会不会成为他们的负担」，或「他们会不会比我先走」。</p>
+  <p style="margin-top: 28px; color: #fff;">这些恐惧并非完全负面。很多时候，正是这些害怕推动人建立关系、承担责任、寻找意义。</p>
+</section>
+
+<footer>
+  人生阶段的恐惧 · 一个关于自我与关系的观察<br>
+  内容仅供思考，非专业心理建议
+</footer>
+</body>
+</html>
